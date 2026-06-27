@@ -3,28 +3,32 @@ using UnityEngine.InputSystem;
 
 public class PlayerControllerX : MonoBehaviour
 {
-    public bool gameOver;
+    public bool GameOver;
 
-    public float floatForce;
+    public float FloatForce;
     private float gravityModifier = 1.5f;
     private Rigidbody playerRb;
 
-    public InputAction floatAction;
+    public InputAction FloatAction;
 
-    public ParticleSystem explosionParticle;
-    public ParticleSystem fireworksParticle;
+    public ParticleSystem ExplosionParticle;
+    public ParticleSystem FireworksParticle;
 
     private AudioSource playerAudio;
-    public AudioClip moneySound;
-    public AudioClip explodeSound;
+    public AudioClip MoneySound;
+    public AudioClip ExplodeSound;
 
+    private float backgroundHeight;
 
     // Start is called before the first frame update
     void Start()
     {
+        playerRb = GetComponent<Rigidbody>();
+        backgroundHeight = GameObject.Find("Background").GetComponent<BoxCollider>().size.y;
+
         Physics.gravity *= gravityModifier;
         playerAudio = GetComponent<AudioSource>();
-        floatAction.Enable();
+        FloatAction.Enable();
 
         // Apply a small upward force at the start of the game
         playerRb.AddForce(Vector3.up * 5, ForceMode.Impulse);
@@ -35,9 +39,9 @@ public class PlayerControllerX : MonoBehaviour
     void Update()
     {
         // While space is pressed and player is low enough, float up
-        if (floatAction.IsPressed() && !gameOver)
+        if (FloatAction.IsPressed() && !GameOver && (transform.position.y < backgroundHeight)) //Theoretically this makes sure the player cannot press the button if they are higher than bg
         {
-            playerRb.AddForce(Vector3.up * floatForce);
+            playerRb.AddForce(Vector3.up * FloatForce);
         }
     }
 
@@ -46,9 +50,9 @@ public class PlayerControllerX : MonoBehaviour
         // if player collides with bomb, explode and set gameOver to true
         if (other.gameObject.CompareTag("Bomb"))
         {
-            explosionParticle.Play();
-            playerAudio.PlayOneShot(explodeSound, 1.0f);
-            gameOver = true;
+            ExplosionParticle.Play();
+            playerAudio.PlayOneShot(ExplodeSound, 1.0f);
+            GameOver = true;
             Debug.Log("Game Over!");
             Destroy(other.gameObject);
         } 
@@ -56,8 +60,8 @@ public class PlayerControllerX : MonoBehaviour
         // if player collides with money, fireworks
         else if (other.gameObject.CompareTag("Money"))
         {
-            fireworksParticle.Play();
-            playerAudio.PlayOneShot(moneySound, 1.0f);
+            FireworksParticle.Play();
+            playerAudio.PlayOneShot(MoneySound, 1.0f);
             Destroy(other.gameObject);
 
         }
