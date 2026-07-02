@@ -137,20 +137,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GameOver: 0
-  FloatForce: 0
+  FloatForce: 10
   FloatAction:
     m_Name: Float
     m_Type: 0
-    m_ExpectedControlType: 
+    m_ExpectedControlType: Button
     m_Id: 9d30ecbd-1d64-43a1-9469-7c561bbe2d67
     m_Processors: 
     m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 8b14390c-2a11-4ccf-a53c-632e8a99f8a2
+      m_Path: <Keyboard>/space
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Float
+      m_Flags: 0
+    m_Flags: 1
   ExplosionParticle: {fileID: 0}
   FireworksParticle: {fileID: 0}
-  MoneySound: {fileID: 0}
-  ExplodeSound: {fileID: 0}
+  MoneySound: {fileID: 8300000, guid: af9f934eb4288464eb120a5857921cc3, type: 3}
+  ExplodeSound: {fileID: 8300000, guid: 774ebc5c074ce4695b7cc310fbd44087, type: 3}
 --- !u!65 &1672443118734096
 BoxCollider:
   m_ObjectHideFlags: 0

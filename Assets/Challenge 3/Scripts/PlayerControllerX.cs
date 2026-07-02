@@ -18,14 +18,11 @@ public class PlayerControllerX : MonoBehaviour
     public AudioClip MoneySound;
     public AudioClip ExplodeSound;
 
-    private float backgroundHeight;
-
     // Start is called before the first frame update
     void Start()
     {
         playerRb = GetComponent<Rigidbody>();
-        backgroundHeight = GameObject.Find("Background").GetComponent<BoxCollider>().size.y;
-
+        
         Physics.gravity *= gravityModifier;
         playerAudio = GetComponent<AudioSource>();
         FloatAction.Enable();
@@ -39,7 +36,7 @@ public class PlayerControllerX : MonoBehaviour
     void Update()
     {
         // While space is pressed and player is low enough, float up
-        if (FloatAction.IsPressed() && !GameOver && (transform.position.y < backgroundHeight)) //Theoretically this makes sure the player cannot press the button if they are higher than bg
+        if (FloatAction.IsPressed() && !GameOver)
         {
             playerRb.AddForce(Vector3.up * FloatForce);
         }
