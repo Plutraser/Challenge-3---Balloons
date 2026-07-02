@@ -7,6 +7,7 @@ public class PlayerControllerX : MonoBehaviour
 
     public float FloatForce;
     private float gravityModifier = 1.5f;
+    private float bounceHeight = 10;
     private Rigidbody playerRb;
 
     public InputAction FloatAction;
@@ -17,6 +18,7 @@ public class PlayerControllerX : MonoBehaviour
     private AudioSource playerAudio;
     public AudioClip MoneySound;
     public AudioClip ExplodeSound;
+    public AudioClip BounceSound;
 
     // Start is called before the first frame update
     void Start()
@@ -61,6 +63,13 @@ public class PlayerControllerX : MonoBehaviour
             playerAudio.PlayOneShot(MoneySound, 1.0f);
             Destroy(other.gameObject);
 
+        }
+
+        // if player collides with ground, bounces player back up and plays audio
+        else if (other.gameObject.CompareTag("Ground"))
+        {
+            playerAudio.PlayOneShot(BounceSound, 1.0f);
+            playerRb.AddForce(Vector3.up * bounceHeight, ForceMode.Impulse);
         }
 
     }
